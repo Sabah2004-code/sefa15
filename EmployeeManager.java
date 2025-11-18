@@ -4,6 +4,22 @@ import java.util.*;
 
 public class EmployeeManager {
     public static void main(String[] args) {
+
+        // ===== Argument Count Check (Task #2) =====
+        if (args.length != 1) {
+            System.out.println("Error: Wrong number of arguments!");
+            System.out.println("Usage examples:");
+            System.out.println("  java EmployeeManager l");
+            System.out.println("  java EmployeeManager s");
+            System.out.println("  java EmployeeManager +Name");
+            System.out.println("  java EmployeeManager ?Name");
+            System.out.println("  java EmployeeManager uName");
+            System.out.println("  java EmployeeManager dName");
+            System.out.println("  java EmployeeManager c");
+            return; // Stop execution
+        }
+        // ==========================================
+
         // Check arguments
         if (args[0].equals("l")) {
             System.out.println("Loading data ...");
@@ -20,8 +36,7 @@ public class EmployeeManager {
             System.out.println("Loading data ...");
             try {
                 BufferedReader r = new BufferedReader(
-                        new InputStreamReader(
-                                new FileInputStream("employees.txt")));
+                        new InputStreamReader(new FileInputStream("employees.txt")));
                 String l = r.readLine();
                 System.out.println(l);
                 String e[] = l.split(",");
@@ -33,8 +48,7 @@ public class EmployeeManager {
         } else if (args[0].contains("+")) {
             System.out.println("Loading data ...");
             try {
-                BufferedWriter w = new BufferedWriter(
-                        new FileWriter("employees.txt", true));
+                BufferedWriter w = new BufferedWriter(new FileWriter("employees.txt", true));
                 String n = args[0].substring(1);
                 w.write(", " + n);
                 w.close();
@@ -43,9 +57,7 @@ public class EmployeeManager {
         } else if (args[0].contains("?")) {
             System.out.println("Loading data ...");
             try {
-                BufferedReader r = new BufferedReader(
-                        new InputStreamReader(
-                                new FileInputStream("employees.txt")));
+                BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream("employees.txt")));
                 String l = r.readLine();
                 String e[] = l.split(",");
                 boolean found = false;
@@ -61,8 +73,7 @@ public class EmployeeManager {
         } else if (args[0].contains("c")) {
             System.out.println("Loading data ...");
             try {
-                BufferedReader r = new BufferedReader(
-                        new InputStreamReader(
+                BufferedReader r = new BufferedReader(new InputStreamReader(
                                 new FileInputStream("employees.txt")));
                 String l = r.readLine();
                 char[] chars = l.toCharArray();
